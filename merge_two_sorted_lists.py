@@ -5,16 +5,39 @@
 #         self.next = next
 class Solution:
     def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
-        cur = dummy = ListNode()
-        while list1 and list2:               
-            if list1.val < list2.val:
-                cur.next = list1
-                list1, cur = list1.next, list1
+        p1 = list1
+        p2 = list2
+        tail = None
+        head = None
+
+        while p1 is not None or p2 is not None:
+            data = None
+            if p1 is not None and p2 is not None:
+                if p1.val <= p2.val:
+                    data = p1.val 
+                    p1 = p1.next
+                else:
+                    data = p2.val
+                    p2 = p2.next
+            elif p1 is not None:
+                data = p1.val
+                p1 = p1.next
             else:
-                cur.next = list2
-                list2, cur = list2.next, list2
-                
-        if list1 or list2:
-            cur.next = list1 if list1 else list2
+                data = p2.val
+                p2 = p2.next
             
-        return dummy.next
+            if tail is None:
+                head = self.insertAtEnd(tail, data)
+                tail = head
+            else:
+                tail = self.insertAtEnd(tail, data)
+            
+        return head
+
+
+
+    def insertAtEnd(self, tail, data):
+        ntbi = ListNode(data)
+        if tail is not None:
+            tail.next = ntbi
+        return ntbi
