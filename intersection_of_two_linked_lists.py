@@ -6,10 +6,29 @@
 
 class Solution:
     def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> ListNode:
-        a, b = headA, headB
-        
-        while a != b:
-            a = a.next if a else headB
-            b = b.next if b else headA
+
+        m = self.findLength(headA)
+        n = self.findLength(headB)
+        fp = headA
+        sp = headB
+
+        if m <= n:
+            for i in range(n-m):
+                sp = sp.next
+        else: 
+            for i in range(m-n):
+                fp = fp.next
             
-        return a
+        while fp is not None:
+            if fp == sp:
+                return fp
+            fp = fp.next
+            sp = sp.next
+        
+    def findLength(self, head):
+        length = 0
+        curr = head
+        while curr is not None:
+            curr = curr.next
+            length += 1
+        return length
